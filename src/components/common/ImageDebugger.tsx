@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
 import { foodService } from '@/services/food.service';
 import { FoodItem } from '@/types';
+import { useEffect, useState } from "react";
+
 
 export function ImageDebugger() {
   const [foods, setFoods] = useState<FoodItem[]>([]);
@@ -23,8 +24,8 @@ export function ImageDebugger() {
               <div className="text-red-400">Keys: {Object.keys(food.image).join(', ')}</div>
             )}
             <div className="mt-2 h-32 bg-white/10 relative flex items-center justify-center">
-              <img 
-                src={typeof food.image === 'string' ? food.image : (food.image as any)?.default || ''} 
+              <img
+                src={typeof food.image === 'string' ? food.image : (food.image as any)?.default || ''}
                 alt={food.name}
                 className="max-h-full object-contain"
                 onLoad={(e) => {
