@@ -17,7 +17,7 @@ export function ImageWithFallback({
   optimizeWidth = 800,
   ...props 
 }: ImageWithFallbackProps) {
-  const initialSrc = src ? getOptimizedImageUrl(src, optimizeWidth) : BRAND_FALLBACK_IMAGE;
+  const initialSrc = src ? getOptimizedImageUrl(src) : BRAND_FALLBACK_IMAGE;
   const [imgSrc, setImgSrc] = useState<string>(initialSrc);
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>(src ? 'loading' : 'error');
   const imgRef = useRef<HTMLImageElement>(null);
@@ -27,7 +27,7 @@ export function ImageWithFallback({
       setImgSrc(BRAND_FALLBACK_IMAGE);
       setStatus('error');
     } else {
-      setImgSrc(getOptimizedImageUrl(src, optimizeWidth));
+      setImgSrc(getOptimizedImageUrl(src));
       setStatus('loading');
     }
   }, [src, optimizeWidth]);
